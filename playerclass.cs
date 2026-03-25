@@ -67,12 +67,13 @@ class Player
     {
         name = playerName;
         sanity = 100;
+        health = 100;
         xp = 0;
         level = 1;
         inventory = new Inventory(); // Creates inventory object
         
         Console.WriteLine(name + " has joined the adventure!");
-        Console.WriteLine("Sanity: " + sanity + " | Level: " + level + " | XP: " + xp);
+        Console.WriteLine("Sanity: " + sanity + " | Health: " + health + " | Level: " + level + " | XP: " + xp);
     }
     
     
