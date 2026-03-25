@@ -6,13 +6,25 @@ class Player
     private int xp;
     private int level;
     private Inventory inventory;
-    private int health;
     
    
     public string Name
     {
         get { return name; }
         set { name = value; }
+    }
+
+    private int health;
+
+    public int Health
+    {
+        get { return health; }
+        set
+        {
+            health = value;
+            if (health < 0) health = 0;
+            if (health > 100) health = 100;
+        }
     }
     
     public int Sanity
@@ -23,17 +35,6 @@ class Player
             sanity = value;
             if (sanity < 0) sanity = 0;
             if (sanity > 100) sanity = 100;
-        }
-    }
-
-   public int Health
-    {
-        get { return health; }
-        set
-        {
-            health = value;
-            if (health < 0) health = 0;
-            if (health > 100) health = 100;
         }
     }
     
@@ -55,6 +56,7 @@ class Player
         get { return level; }
         set { level = value; }
     }
+
     
     public Inventory PlayerInventory
     {
@@ -123,20 +125,13 @@ class Player
     public virtual void LevelUp()
     {
         level++;
-        xp = xp - 100;
-        
-        Console.WriteLine("\n==================================");
-        Console.WriteLine("     LEVEL UP! Now Level " + level);
-        Console.WriteLine("==================================");
-        Console.WriteLine("Sanity increased by 10!");
-        
+        xp -= 100;
+
+        Console.WriteLine("\n=== LEVEL UP! Now Level " + level + " ===");
+
         Sanity += 10;
-        Console.WriteLine("Current sanity: " + sanity);
-        
-        if (xp >= 100)
-        {
-            LevelUp();
-        }
+
+        Console.WriteLine("Sanity increased! Current: " + sanity);
     }
     
   
