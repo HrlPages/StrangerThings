@@ -45,10 +45,12 @@ namespace vecna
 
         public int Baseattack
         {
-            get { return baseattack; }
-            set 
-            { 
+            get {return baseattack; }
+            set
+            {
                 baseattack = value;
+                if (sanity < 50) baseattack = 10;
+                else baseattack = 20;
             }
         }
         
@@ -84,6 +86,7 @@ namespace vecna
             name = playerName;
             sanity = 100;
             health = 100;
+            baseattack = 20;
             xp = 0;
             level = 1;
             inventory = new Inventory(); // Creates inventory object
@@ -128,6 +131,11 @@ namespace vecna
                     Sanity += 25;
                     Console.WriteLine("Sanity restored to: " + sanity);
                 }
+                else if (itemName.ToLower() == "knife")
+                {
+                    baseattack += 20;
+                    Console.WriteLine("Attack +10");
+                }
             }
             else
             {
@@ -151,9 +159,9 @@ namespace vecna
     
         public virtual void Attack(Enemy target)
         {
-            baseattack = baseattack + (level * 2);
-            Console.WriteLine(name + " attacks " + target.Name + " for " + baseattack + " damage!");
-            target.TakeDamage(baseattack);
+            int damage = baseattack + (level * 2);
+            Console.WriteLine(name + " attacks " + target.Name + " for " + damage + " damage!");
+            target.TakeDamage(damage);
         }
         
         

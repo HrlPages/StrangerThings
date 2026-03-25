@@ -128,8 +128,9 @@ namespace vecna
 
                 if (choice == "1")
                 {
-                    Console.WriteLine("You found a Medicine!");
+                    Console.WriteLine("You found a Medicine and Knife!");
                     player.AddItem("Sanity Potion");
+                    player.AddItem("Knife");
                 }
                 else
                 {
