@@ -1,38 +1,43 @@
-class Inventory
+using System;
+
+namespace vecna
 {
-    private List<string> items;
-
-    public Inventory()
+    public class Inventory
     {
-        items = new List<string>();
-    }
+        private List<string> items;
 
-    public void AddItem(string item)
-    {
-        items.Add(item);
-        Console.WriteLine(item + " added to inventory.");
-    }
-
-    public void UseItem(string item)
-    {
-        if (items.Contains(item))
+        public Inventory()
         {
-            items.Remove(item);
-            Console.WriteLine("You used " + item + ".");
+            items = new List<string>();
         }
-        else
+
+        public void AddItem(string item)
         {
-            Console.WriteLine(item + " is not in inventory.");
+            items.Add(item);
+            Console.WriteLine(item + " added to inventory.");
         }
-    }
 
-    public void ShowInventory()
-    {
-        Console.WriteLine("Inventory:");
-
-        foreach (var item in items)
+        public void UseItem(string item)
         {
-            Console.WriteLine("- " + item);
+            if (items.Contains(item))
+            {
+                items.Remove(item);
+                Console.WriteLine("You used " + item + ".");
+            }
+            else
+            {
+                Console.WriteLine(item + " is not in inventory.");
+            }
+        }
+
+        public void ShowInventory()
+        {
+            Console.WriteLine("Inventory:");
+
+            foreach (var item in items)
+            {
+                Console.WriteLine("- " + item);
+            }
         }
     }
 }

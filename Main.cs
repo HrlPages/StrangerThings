@@ -1,85 +1,93 @@
-class GameController
+﻿using System; 
+
+using System.Collections.Generic;
+
+namespace vecna
 {
-    static Random rand = new Random();
-
-    static void Main(string[] args)
+    class GameController
     {
-        Console.WriteLine("Enter your player name:");
-        string playerName = Console.ReadLine();
+        static Random rand = new Random();
 
-        Player player = new Player(playerName);
-
-        Console.WriteLine("\n🌌 Your journey begins...\n");
-
-        Level level1 = new Level(1);
-        level1.RunLevel(player);
-
-        if (player.Sanity > 0)
+        static void Main(string[] args)
         {
-            Level level2 = new Level(2);
-            level2.RunLevel(player);
-        }
+            Console.WriteLine("Enter your player name:");
+            string playerName = Console.ReadLine();
 
-        Console.WriteLine(player.Sanity > 0
-            ? "\n🏆 You conquered all horrors and survived!"
-            : "\n💀 You were consumed by the darkness...");
-    }
+            Player player = new Player(playerName);
 
-    public static void Battle(Player player, Enemy enemy)
-    {
-        Console.WriteLine("\n⚔️ Battle Start!");
+            Console.WriteLine("\n🌌 Your journey begins...\n");
 
-        if (enemy is Vecna vecna)
-        {
-            Console.WriteLine("\n👁️ Vecna has entered the battle...");
-            vecna.GrandfatherClockSequence();
-        }
+            Level level1 = new Level(1);
+            level1.RunLevel(player);
 
-        while (enemy.IsAlive() && player.Sanity > 0)
-        {
-            int choice = player.ChooseAction();
-
-            switch (choice)
+            if (player.Sanity > 0)
             {
-                case 1:
-                    player.Attack(enemy);
-                    break;
-                case 2:
-                    player.SpecialAbility();
-                    break;
-                case 3:
-                    player.UseItem();
-                    break;
-                case 4:
-                    player.ShowStatus();
-                    continue;
-                case 5:
-                    player.ShowInventory();
-                    continue;
-                default:
-                    Console.WriteLine("Invalid choice!");
-                    continue;
+                Level level2 = new Level(2);
+                level2.RunLevel(player);
             }
 
-            if (!enemy.IsAlive()) break;
-
-            Console.WriteLine("\n👿 Enemy's turn!");
-
-            int damage = (rand.Next(100) < 30)
-                ? enemy.SpecialAttack()
-                : enemy.Attack();
-
-            player.TakeSanityDamage(damage);
+            Console.WriteLine(player.Sanity > 0
+                ? "\n🏆 You conquered all horrors and survived!"
+                : "\n💀 You were consumed by the darkness...");
         }
 
-        if (!enemy.IsAlive())
+        public static void Battle(Player player, Enemy enemy)
         {
-            Console.WriteLine("\n✅ Enemy defeated: " + enemy.GetName());
+            Console.WriteLine("\n⚔️ Battle Start!");
 
-            if (enemy is Vecna boss)
+            if (enemy is Vecna vecna)
             {
-                boss.VictorySequence();
+                Console.WriteLine("\n👁️ Vecna has entered the battle...");
+                vecna.GrandfatherClockSequence();
+            }
+
+            while (enemy.IsAlive() && player.Sanity > 0)
+            {
+                int choice = player.ChooseAction();
+
+                switch (choice)
+                {
+                    case 1:
+                        player.Attack(enemy);
+                        break;
+                    case 2:
+                        player.SpecialAbility();
+                        break;
+                    case 3:
+                        player.UseItem();
+                        break;
+                    case 4:
+                        player.ShowStatus();
+                        continue;
+                    case 5:
+                        player.ShowInventory();
+                        continue;
+                    default:
+                        Console.WriteLine("Invalid choice!");
+                        continue;
+                }
+
+                if (!enemy.IsAlive()) break;
+
+                Console.WriteLine("\n👿 Enemy's turn!");
+
+                int damage = (rand.Next(100) < 30)
+                    ? enemy.SpecialAttack()
+                    : enemy.Attack();
+
+                player.TakeSanityDamage(damage);
+            }
+
+            if (!enemy.IsAlive())
+            {
+                Console.WriteLine("\n✅ Enemy defeated: " + enemy.GetName());
+
+                if (enemy is Vecna boss)
+                {
+                    boss.VictorySequence();
+                }
             }
         }
     }
+
 }
