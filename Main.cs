@@ -16,13 +16,11 @@ class GameController
         Console.WriteLine("\n🌌 Your journey into the unknown begins...\n");
 
         // Play Levels
-        for (int i = 1; i <= 2; i++)
-        {
-            Level level = new Level(i);
-            PlayLevel(player, level);
+        PlayLevel(player, new Level(1));
 
-            if (player.Sanity <= 0)
-                break;
+        if (player.Sanity > 0)
+        {
+            PlayLevel(player, new Level(2));
         }
 
         // End Game
@@ -40,32 +38,91 @@ class GameController
     {
         level.StartLevel();
 
-        while (level.HasEnemiesRemaining() && player.Sanity > 0)
+        // STORY INTRO
+        if (level.GetLevelNumber() == 1)
         {
-            level.ShowLevelProgress();
+            Console.WriteLine("\n📖 The last thing you remember was a grandfather clock chiming...");
+            Console.WriteLine("You stand in a twisted forest under a purple sky.");
 
-            Enemy enemy = level.SpawnEnemy();
+            Console.WriteLine("\nChoose your action:");
+            Console.WriteLine("[1] Search the rusted van");
+            Console.WriteLine("[2] Follow the black slime");
 
-            Console.WriteLine("\n⚠️ A new enemy appears!");
-            enemy.DisplayInfo();
+            string choice = Console.ReadLine();
 
+            if (choice == "1")
+            {
+                Console.WriteLine("You found a Medicine!");
+                player.AddItem("Sanity Potion");
+            }
+            else
+            {
+                Console.WriteLine("Your mind fractures... SP -10");
+                player.Sanity -= 10;
+            }
+
+            // FORCE DEMOGORGON
+            Enemy enemy = new Demogorgon();
             Battle(player, enemy);
 
-            if (player.Sanity > 0)
-            {
-                player.GainXP(50);
-                GiveRandomReward(player);
-            }
+            if (player.Sanity <= 0) return;
+
+            Console.WriteLine("\n🌑 The sky darkens...");
+            Enemy boss = new MindFlayer();
+            Battle(player, boss);
         }
 
-        if (player.Sanity > 0)
+        else if (level.GetLevelNumber() == 2)
         {
-            level.CompleteLevel();
+            Console.WriteLine("\n📖 You enter the Upside Realm...");
+            Console.WriteLine("Gravity feels wrong. Vines move beneath your feet.");
+
+            Console.WriteLine("\nChoose your action:");
+            Console.WriteLine("[1] Enter the Creel House");
+            Console.WriteLine("[2] Stay in the shadows");
+
+            string choice = Console.ReadLine();
+
+            if (choice == "1")
+            {
+                Console.WriteLine("Memories crush your mind... SP -15");
+                player.Sanity -= 15;
+            }
+            else
+            {
+                Console.WriteLine("You avoid danger, but something watches you...");
+            }
+
+            // SHADOW GUARDS
+            Battle(player, new ShadowGuard("Your deepest fear"));
+            if (player.Sanity <= 0)
+            {
+                Console.WriteLine("\n💀 You are lost in the realm forever...");
+                return;
+            }
+
+            // FINAL BOSS
+            Console.WriteLine("\n👁️ You enter the attic...");
+            Enemy vecna = new Vecna();
+            Battle(player, vecna);
+
+            // ENDINGS
+            if (player.Sanity > 0 && vecna is Vecna v && !v.IsAlive())
+            {
+                Console.WriteLine("\n🏆 Vecna is defeated!");
+                Console.WriteLine("You wake up. It's over.");
+            }
+            else if (player.Sanity <= 0)
+            {
+                Console.WriteLine("\n💀 Your mind is gone. You become part of the realm...");
+            }
         }
     }
 
     static void Battle(Player player, Enemy enemy)
     {
+        Console.WriteLine("\n🎬 " + enemy.GetName() + " appears...");
+        
         Console.WriteLine("\n⚔️ Battle Start!");
 
         // Special intro for boss
@@ -172,4 +229,4 @@ class GameController
 
         player.AddItem(item);
     }
-}
+}}
