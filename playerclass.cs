@@ -152,8 +152,8 @@ namespace vecna
         public virtual void Attack(Enemy target)
         {
             baseattack = baseattack + (level * 2);
-            Console.WriteLine(name + " attacks " + target.Name + " for " + attackValue + " damage!");
-            target.TakeDamage(attackValue);
+            Console.WriteLine(name + " attacks " + target.Name + " for " + baseattack + " damage!");
+            target.TakeDamage(baseattack);
         }
         
         
