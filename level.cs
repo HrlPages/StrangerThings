@@ -33,7 +33,6 @@ class Level
     {
         // Level 1 enemies - Demogorgons and Shadow Guards
         enemies.Add(new Demogorgon());
-        enemies.Add(new Demogorgon());
         enemies.Add(new ShadowGuard("Fear of the dark"));
     }
     
@@ -117,5 +116,76 @@ class Level
         Console.WriteLine("Enemies remaining: " + enemies.Count);
         Console.WriteLine("Status: " + (isCompleted ? "COMPLETED ✓" : "IN PROGRESS"));
         Console.WriteLine("======================");
+    }
+
+    public void RunLevel(Player player)
+    {
+        StartLevel();
+
+        if (levelNumber == 1)
+        {
+            Console.WriteLine("\n📖 The last thing you remember was a grandfather clock chiming...");
+            Console.WriteLine("You stand in a twisted forest under a purple sky.");
+
+            Console.WriteLine("\nChoose your action:");
+            Console.WriteLine("[1] Search the rusted van");
+            Console.WriteLine("[2] Follow the black slime");
+
+            string choice = Console.ReadLine();
+
+            if (choice == "1")
+            {
+                Console.WriteLine("You found a Medicine!");
+                player.AddItem("Sanity Potion");
+            }
+            else
+            {
+                Console.WriteLine("Your mind fractures... SP -10");
+                player.Sanity -= 10;
+            }
+
+            // Level enemies
+            BattleAllEnemies(player);
+
+            if (player.Sanity <= 0) return;
+        }
+
+        else if (levelNumber == 2)
+        {
+            Console.WriteLine("\n📖 You enter the Upside Realm...");
+            Console.WriteLine("Gravity feels wrong. Vines move beneath your feet.");
+
+            Console.WriteLine("\nChoose your action:");
+            Console.WriteLine("[1] Enter the Creel House");
+            Console.WriteLine("[2] Stay in the shadows");
+
+            string choice = Console.ReadLine();
+
+            if (choice == "1")
+            {
+                Console.WriteLine("Memories crush your mind... SP -15");
+                player.Sanity -= 15;
+            }
+
+            BattleAllEnemies(player);
+
+            if (player.Sanity <= 0) return;
+        }
+
+        CompleteLevel();
+    }
+
+    private void BattleAllEnemies(Player player)
+    {
+        while (HasEnemiesRemaining() && player.Sanity > 0)
+        {
+            Enemy enemy = SpawnEnemy();
+
+            Console.WriteLine("\n🎬 " + enemy.GetName() + " appears...");
+
+            enemy.DisplayInfo(); 
+
+            GameController.Battle(player, enemy);
+        }
     }
 }
