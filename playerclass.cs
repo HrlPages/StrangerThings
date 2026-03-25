@@ -6,6 +6,7 @@ class Player
     private int xp;
     private int level;
     private Inventory inventory;
+    private int health;
     
    
     public string Name
@@ -22,6 +23,17 @@ class Player
             sanity = value;
             if (sanity < 0) sanity = 0;
             if (sanity > 100) sanity = 100;
+        }
+    }
+
+   public int Health
+    {
+        get { return health; }
+        set
+        {
+            health = value;
+            if (health < 0) health = 0;
+            if (health > 100) health = 100;
         }
     }
     
@@ -91,6 +103,7 @@ class Player
             
             if (itemName.ToLower() == "health potion")
             {
+                health = 100;
                 Console.WriteLine("Health restored!");
             }
             else if (itemName.ToLower() == "sanity potion")
