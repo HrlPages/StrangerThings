@@ -7,7 +7,11 @@ namespace vecna
         private string name;
         private int sanity;
         private int xp;
+
+        private int health;
         private int level;
+
+        private int baseattack;
         private Inventory inventory;
         
     
@@ -16,8 +20,6 @@ namespace vecna
             get { return name; }
             set { name = value; }
         }
-
-        private int health;
 
         public int Health
         {
@@ -38,6 +40,15 @@ namespace vecna
                 sanity = value;
                 if (sanity < 0) sanity = 0;
                 if (sanity > 100) sanity = 100;
+            }
+        }
+
+        public int Baseattack
+        {
+            get { return baseattack; }
+            set 
+            { 
+                baseattack = value;
             }
         }
         
@@ -140,7 +151,7 @@ namespace vecna
     
         public virtual void Attack(Enemy target)
         {
-            int attackValue = 15 + (level * 2);
+            baseattack = baseattack + (level * 2);
             Console.WriteLine(name + " attacks " + target.Name + " for " + attackValue + " damage!");
             target.TakeDamage(attackValue);
         }
