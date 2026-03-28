@@ -8,27 +8,12 @@ namespace vecna
     {
         static Random rand = new Random();
 
+        public static Difficulty CurrentDifficulty;
+
         static void Main(string[] args)
         {
-            Console.WriteLine("Enter your player name:");
-            string playerName = Console.ReadLine();
-
-            Player player = new Player(playerName);
-
-            Console.WriteLine("\n🌌 Your journey begins...\n");
-
-            Level level1 = new Level(1);
-            level1.RunLevel(player);
-
-            if (player.Sanity > 0)
-            {
-                Level level2 = new Level(2);
-                level2.RunLevel(player);
-            }
-
-            Console.WriteLine(player.Sanity > 0
-                ? "\n🏆 You conquered all horrors and survived!"
-                : "\n💀 You were consumed by the darkness...");
+            MenuSystem menu = new MenuSystem();
+            menu.ShowMainMenu();
         }
 
         public static void Battle(Player player, Enemy enemy)
@@ -44,6 +29,8 @@ namespace vecna
             while (enemy.IsAlive() && player.Sanity > 0)
             {
                 int choice = player.ChooseAction();
+
+                Console.WriteLine("");
 
                 switch (choice)
                 {
@@ -67,15 +54,19 @@ namespace vecna
                         continue;
                 }
 
+
                 if (!enemy.IsAlive()) break;
 
                 Console.WriteLine("\n👿 Enemy's turn!");
 
-                int damage = (rand.Next(100) < 30)
-                    ? enemy.SpecialAttack()
-                    : enemy.Attack();
+                int baseDamage = (rand.Next(100) < 30)
+                ? enemy.SpecialAttack()
+                : enemy.Attack();
 
-                player.TakeSanityDamage(damage);
+                int finalDamage = GameController.CurrentDifficulty.CalculateEnemyDamage(baseDamage);
+
+                player.TakeSanityDamage(finalDamage);
+
             }
 
             if (!enemy.IsAlive())
