@@ -1,20 +1,17 @@
-    
+using System;
+
 namespace vecna
 {
     public class Player
     {
-    
         private string name;
         private int sanity;
         private int xp;
-
         private int health;
         private int level;
-
         private int baseattack;
         private Inventory inventory;
-        
-    
+
         public string Name
         {
             get { return name; }
@@ -31,12 +28,12 @@ namespace vecna
                 if (health > 100) health = 100;
             }
         }
-        
+
         public int Sanity
         {
             get { return sanity; }
-            set 
-            { 
+            set
+            {
                 sanity = value;
                 if (sanity < 0) sanity = 0;
                 if (sanity > 100) sanity = 100;
@@ -48,12 +45,12 @@ namespace vecna
             get { return baseattack; }
             set { baseattack = value; }
         }
-        
+
         public int XP
         {
             get { return xp; }
-            set 
-            { 
+            set
+            {
                 xp = value;
                 if (xp >= 100)
                 {
@@ -61,21 +58,19 @@ namespace vecna
                 }
             }
         }
-        
+
         public int Level
         {
             get { return level; }
             set { level = value; }
         }
 
-        
         public Inventory PlayerInventory
         {
             get { return inventory; }
             set { inventory = value; }
         }
-        
-        
+
         public Player(string playerName)
         {
             name = playerName;
@@ -84,66 +79,47 @@ namespace vecna
             baseattack = 20;
             xp = 0;
             level = 1;
-            inventory = new Inventory(); // Creates inventory object
-            
+
+            inventory = new Inventory();
+
             Console.WriteLine(name + " has joined the adventure!");
-            Console.WriteLine("Sanity: " + sanity + " | Health: " + health + " | Level: " + level + " | XP: " + xp);
         }
-        
-        
+
         public virtual int ChooseAction()
         {
             Console.WriteLine("\n=== Choose your action ===");
             Console.WriteLine("1. Attack");
-            Console.WriteLine("2. Use Special Ability");
+            Console.WriteLine("2. Special Ability");
             Console.WriteLine("3. Use Item");
-            Console.WriteLine("4. Check Status");
-            Console.WriteLine("5. Show Inventory");
+            Console.WriteLine("4. Status");
+            Console.WriteLine("5. Inventory");
             Console.Write("Enter choice: ");
-            
-            int choice;
-            if (!int.TryParse(Console.ReadLine(), out choice))
+
+            if (!int.TryParse(Console.ReadLine(), out int choice))
             {
                 Console.WriteLine("Invalid input!");
                 return 0;
             }
+
             return choice;
         }
-        
-    
+
         public virtual void UseItem()
         {
-            if (inventory != null)
-            {
-                inventory.ShowInventory();
-                Console.Write("Enter item name to use: ");
-                string itemName = Console.ReadLine();
-                
-                inventory.UseItem( itemName);
-                
-                if (itemName.ToLower() == "health potion")
-                {
-                    health = 100;
-                    Console.WriteLine("Health restored!");
-                }
-                else if (itemName.ToLower() == "sanity potion")
-                {
-                    Sanity += 25;
-                    Console.WriteLine("Sanity restored to: " + sanity);
-                }
-                else if (itemName.ToLower() == "knife")
-                {
-                    baseattack += 10;
-                    Console.WriteLine("Attack +10");
-                }
-            }
-            else
+            if (inventory == null)
             {
                 Console.WriteLine("No inventory available!");
+                return;
             }
+
+            inventory.ShowInventory();
+
+            Console.Write("Enter item name: ");
+            string itemName = Console.ReadLine();
+
+            inventory.UseItem(itemName, this);
         }
-        
-    
+
         public virtual void LevelUp()
         {
             level++;
@@ -153,12 +129,8 @@ namespace vecna
 
             Sanity += 10;
             Baseattack += 5;
-
-            Console.WriteLine("Sanity increased! Current: " + sanity);
-            Console.WriteLine("Attack increased! Current: " + baseattack);
         }
-        
-    
+
         public virtual void Attack(Enemy target)
         {
             int baseDamage = baseattack + (level * 2);
@@ -166,66 +138,55 @@ namespace vecna
             if (sanity < 50)
             {
                 baseDamage -= 5;
-                Console.WriteLine("⚠️ Your unstable mind weakens your attack!");
+                Console.WriteLine("⚠️ Weak mind reduces damage!");
             }
 
             int finalDamage = GameController.CurrentDifficulty.CalculatePlayerDamage(baseDamage);
 
             Console.WriteLine(name + " attacks " + target.Name + " for " + finalDamage + " damage!");
             target.TakeDamage(finalDamage);
+        }
 
-        }
-        
-        
-        public virtual void SpecialAbility()
-        {
-            Console.WriteLine(name + " has no special ability yet!");
-        }
-        
-        
         public void TakeSanityDamage(int sanityLoss)
         {
             int finalLoss = GameController.CurrentDifficulty.CalculateSanityLoss(sanityLoss);
 
             Sanity -= finalLoss;
 
-            Console.WriteLine(name + " loses " + finalLoss + " sanity! Sanity: " + sanity);
-            
+            Console.WriteLine(name + " loses " + finalLoss + " sanity!");
+
             if (sanity <= 0)
             {
-                Console.WriteLine(name + " has lost their mind! Game Over!");
+                Console.WriteLine("Game Over!");
             }
         }
-        
-        
+
+        public virtual void SpecialAbility()
+        {
+            Console.WriteLine(Name + " has no special ability yet!");
+        }
+
         public void GainXP(int xpGain)
         {
             XP += xpGain;
-            Console.WriteLine(name + " gained " + xpGain + " XP! Total XP: " + xp + "/100");
+            Console.WriteLine(name + " gained " + xpGain + " XP!");
         }
-        
-        
+
         public void ShowStatus()
         {
             Console.WriteLine("\n=== Player Status ===");
             Console.WriteLine("Name: " + name);
             Console.WriteLine("Level: " + level);
-            Console.WriteLine("Sanity: " + sanity + "/100");
-            Console.WriteLine("XP: " + xp + "/100");
-            Console.WriteLine("====================");
+            Console.WriteLine("Sanity: " + sanity);
+            Console.WriteLine("XP: " + xp);
         }
-        
-    
+
         public void ShowInventory()
         {
-            if (inventory != null)
-            {
-                inventory.ShowInventory();
-            }
+            inventory?.ShowInventory();
         }
-        
-        
-        public void AddItem(string item)
+
+        public void AddItem(Item item)
         {
             inventory.AddItem(item);
         }
