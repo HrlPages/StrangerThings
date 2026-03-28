@@ -12,6 +12,7 @@ namespace vecna
         private int baseattack;
         private Inventory inventory;
 
+
         public string Name
         {
             get { return name; }
@@ -172,6 +173,11 @@ namespace vecna
             Console.WriteLine(name + " gained " + xpGain + " XP!");
         }
 
+        public void AddItem(Item item)
+        {
+            inventory.AddItem(item);
+        }
+
         public void ShowStatus()
         {
             Console.WriteLine("\n=== Player Status ===");
@@ -184,11 +190,6 @@ namespace vecna
         public void ShowInventory()
         {
             inventory?.ShowInventory();
-        }
-
-        public void AddItem(Item item)
-        {
-            inventory.AddItem(item);
         }
     }
 }

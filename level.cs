@@ -91,11 +91,12 @@ namespace vecna
 
                 string choice = Console.ReadLine();
 
+                Console.WriteLine("");
+
                 if (choice == "1")
                 {
                     Console.WriteLine("You found items!");
 
-                    // 🔥 FIXED: now using Item objects
                     player.AddItem(new SanityPotion());
                     player.AddItem(new Knife());
                 }

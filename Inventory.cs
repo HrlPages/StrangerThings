@@ -1,42 +1,45 @@
 using System;
+using System.Collections.Generic;
 
 namespace vecna
 {
     public class Inventory
     {
-        private List<string> items;
+        private List<Item> items;
 
         public Inventory()
         {
-            items = new List<string>();
+            items = new List<Item>();
         }
 
-        public void AddItem(string item)
+        public void AddItem(Item item)
         {
             items.Add(item);
-            Console.WriteLine(item + " added to inventory.");
+            Console.WriteLine(item.Name + " added to inventory.");
         }
 
-        public void UseItem(string item)
+        public void UseItem(string itemName, Player player)
         {
-            if (items.Contains(item))
+            Item item = items.Find(i => i.Name == itemName);
+
+            if (item != null)
             {
+                item.Use(player);
                 items.Remove(item);
-                Console.WriteLine("You used " + item + ".");
             }
             else
             {
-                Console.WriteLine(item + " is not in inventory.");
+                Console.WriteLine("Item not found!");
             }
         }
 
         public void ShowInventory()
         {
-            Console.WriteLine("Inventory:");
+            Console.WriteLine("\n=== Inventory ===");
 
             foreach (var item in items)
             {
-                Console.WriteLine("- " + item);
+                Console.WriteLine("- " + item.Name);
             }
         }
     }
