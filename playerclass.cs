@@ -113,12 +113,7 @@ namespace vecna
                 return;
             }
 
-            inventory.ShowInventory();
-
-            Console.Write("Enter item name: ");
-            string itemName = Console.ReadLine();
-
-            inventory.UseItem(itemName, this);
+            inventory.UseItem(this);
         }
 
         public virtual void LevelUp()
@@ -190,6 +185,93 @@ namespace vecna
         public void ShowInventory()
         {
             inventory?.ShowInventory();
+        }
+    }
+
+    public class Eleven : Player
+    {
+        private int psychicPower;
+
+        public Eleven(string name) : base(name)
+        {
+            psychicPower = 50;
+            Console.WriteLine("🔮 You are Eleven (Psychic)");
+        }
+
+        public override void SpecialAbility()
+        {
+            if (psychicPower >= 25)
+            {
+                Console.WriteLine(Name + " uses Mind Blast!");
+                Console.WriteLine("💥 Deals 60 damage!");
+                psychicPower -= 25;
+            }
+            else
+            {
+                Console.WriteLine("Not enough psychic power!");
+            }
+        }
+
+        public override void Attack(Enemy target)
+        {
+            int damage = Baseattack + (Level * 2) + (psychicPower / 10);
+
+            Console.WriteLine(Name + " uses psychic attack on " + target.Name);
+            Console.WriteLine("Deals " + damage + " damage!");
+
+            target.TakeDamage(damage);
+        }
+    }
+
+    public class Will : Player
+    {
+        private int connection;
+
+        public Will(string name) : base(name)
+        {
+            connection = 40;
+            Console.WriteLine("🌌 You are Will (Connected to the Upside Realm)");
+        }
+
+        public override void SpecialAbility()
+        {
+            Console.WriteLine(Name + " senses danger...");
+            connection += 10;
+            Sanity += 5;
+            Console.WriteLine("🔮 Connection increased!");
+        }
+
+        public override void Attack(Enemy target)
+        {
+            int damage = Baseattack + (Level * 2) + (connection / 10);
+            Console.WriteLine(Name + " strikes with instinct for " + damage);
+            target.TakeDamage(damage);
+        }
+    }
+
+    public class Mike : Player
+    {
+        private int leadership;
+
+        public Mike(string name) : base(name)
+        {
+            leadership = 30;
+            Console.WriteLine("🎯 You are Mike (The Leader)");
+        }
+
+        public override void SpecialAbility()
+        {
+            Console.WriteLine(Name + " motivates himself!");
+            leadership += 10;
+            Sanity += 10;
+            Console.WriteLine("🔥 Leadership increased!");
+        }
+
+        public override void Attack(Enemy target)
+        {
+            int damage = Baseattack + (Level * 2) + (leadership / 10);
+            Console.WriteLine(Name + " attacks strategically for " + damage);
+            target.TakeDamage(damage);
         }
     }
 }

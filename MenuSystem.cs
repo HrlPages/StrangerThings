@@ -4,12 +4,44 @@ namespace vecna
 {
     public class MenuSystem
     {
-        static Difficulty currentDifficulty;  // Difficulty file
-        static Level currentLevel;       // LevelSystem file
+        static Difficulty currentDifficulty;
+        static Level currentLevel;   
+
+        public void StartGame()
+        {
+            Console.Clear();
+            Console.WriteLine("╔════════════════════════════════════════╗");
+            Console.WriteLine("║           GAME STARTING...             ║");
+            Console.WriteLine("╚════════════════════════════════════════╝");
+
+            Player player = ChooseCharacter();
+
+            Console.WriteLine($"\nDifficulty: {currentDifficulty.GetDifficultyLevel()}");
+
+            Console.WriteLine("\n🌌 Your journey begins...\n");
+
+            // LEVEL 1
+            Level level1 = new Level(1);
+            level1.RunLevel(player);
+
+            if (player.Sanity > 0)
+            {
+                Level level2 = new Level(2);
+                level2.RunLevel(player);
+            }
+
+            Console.WriteLine(player.Sanity > 0
+                ? "\n🏆 You conquered all horrors and survived!"
+                : "\n💀 You were consumed by the darkness...");
+
+            Console.WriteLine("\nPress any key to return to main menu...");
+            Console.ReadKey();
+            ShowMainMenu();
+        }
 
         public void ShowMainMenu()
         {
-            while (true) // 🔁 keeps program running
+            while (true)
             {
                 Console.Clear();
                 Console.WriteLine("╔════════════════════════════════════════╗");
@@ -40,7 +72,7 @@ namespace vecna
                 else if (choice == "3")
                 {
                     Console.WriteLine("\nSee you again!");
-                    break; // exit loop → program ends properly
+                    break;
                 }
                 else
                 {
@@ -98,7 +130,6 @@ namespace vecna
             
             string difficultyChoice = Console.ReadLine();
 
-            // Difficulty.cs
             if (difficultyChoice == "1")
             {
                 currentDifficulty = new Difficulty("Easy");
@@ -116,45 +147,49 @@ namespace vecna
                 currentDifficulty = new Difficulty("Nightmare");
             }
 
-            currentDifficulty = new Difficulty("Easy"); // example
             GameController.CurrentDifficulty = currentDifficulty;
 
             StartGame();
         }
 
-        public void StartGame()
+        public static Player ChooseCharacter()
         {
-            Console.Clear();
-            Console.WriteLine("╔════════════════════════════════════════╗");
-            Console.WriteLine("║           GAME STARTING...             ║");
-            Console.WriteLine("╚════════════════════════════════════════╝");
-
-            Console.Write("\nEnter your player name: ");
-            string name = Console.ReadLine();
-
-            Player player = new Player(name);
-
-            Console.WriteLine($"\nDifficulty: {currentDifficulty.GetDifficultyLevel()}");
-
-            Console.WriteLine("\n🌌 Your journey begins...\n");
-
-            // LEVEL 1
-            Level level1 = new Level(1);
-            level1.RunLevel(player);
-
-            if (player.Sanity > 0)
+            while (true)
             {
-                Level level2 = new Level(2);
-                level2.RunLevel(player);
+                Console.Clear();
+                Console.WriteLine("╔════════════════════════════════════════╗");
+                Console.WriteLine("║         CHOOSE YOUR CHARACTER          ║");
+                Console.WriteLine("╠════════════════════════════════════════╣");
+                Console.WriteLine("║ [1] Eleven                            ║");
+                Console.WriteLine("║     • High psychic damage             ║");
+                Console.WriteLine("║                                        ║");
+                Console.WriteLine("║ [2] Will                              ║");
+                Console.WriteLine("║     • Balanced & strong sanity        ║");
+                Console.WriteLine("║                                        ║");
+                Console.WriteLine("║ [3] Mike                              ║");
+                Console.WriteLine("║     • Smart & tactical                ║");
+                Console.WriteLine("╚════════════════════════════════════════╝");
+                Console.Write("\n> ");
+
+                string choice = Console.ReadLine();
+
+                switch (choice)
+                {
+                    case "1":
+                        return new Eleven("Eleven");
+
+                    case "2":
+                        return new Will("Will");
+
+                    case "3":
+                        return new Mike("Mike");
+
+                    default:
+                        Console.WriteLine("\nInvalid choice! Press any key to try again...");
+                        Console.ReadKey();
+                        break;
+                }
             }
-
-            Console.WriteLine(player.Sanity > 0
-                ? "\n🏆 You conquered all horrors and survived!"
-                : "\n💀 You were consumed by the darkness...");
-
-            Console.WriteLine("\nPress any key to return to main menu...");
-            Console.ReadKey();
-            ShowMainMenu();
         }
     }
 }
