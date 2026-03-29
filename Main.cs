@@ -1,6 +1,4 @@
-﻿using System; 
-
-using System.Collections.Generic;
+﻿using System;
 
 namespace vecna
 {
@@ -13,9 +11,11 @@ namespace vecna
         static void Main(string[] args)
         {
             MenuSystem menu = new MenuSystem();
+
             menu.ShowMainMenu();
         }
 
+        // ================= BATTLE SYSTEM =================
         public static void Battle(Player player, Enemy enemy)
         {
             Console.WriteLine("\n⚔️ Battle Start!");
@@ -39,7 +39,7 @@ namespace vecna
                         break;
 
                     case 2:
-                        player.SpecialAbility();
+                        player.SpecialAbility(enemy);
                         break;
 
                     case 3:
@@ -59,23 +59,29 @@ namespace vecna
                         continue;
                 }
 
-                if (!enemy.IsAlive()) break;
+                if (!enemy.IsAlive())
+                    break;
 
                 Console.WriteLine("\n👿 Enemy's turn!");
 
-                (int health, int sanity) baseDamage =
-                    (rand.Next(100) < 30)
-                        ? enemy.SpecialAttack()
-                        : enemy.Attack();
+                (int health, int sanity) damage;
 
-                // NEW SYSTEM: split damage (health + sanity)
-                int finalHealth = GameController.CurrentDifficulty.CalculateEnemyDamage(baseDamage.health);
-                int finalSanity = GameController.CurrentDifficulty.CalculateSanityLoss(baseDamage.sanity);
+                if (rand.Next(100) < 30)
+                {
+                    damage = enemy.SpecialAttack();
+                }
+                else
+                {
+                    damage = enemy.Attack();
+                }
+
+                int finalHealth = CurrentDifficulty.CalculateEnemyDamage(damage.health);
+                int finalSanity = CurrentDifficulty.CalculateSanityLoss(damage.sanity);
 
                 player.TakeDamage((finalHealth, finalSanity));
-
             }
 
+            // ================= WIN CONDITION =================
             if (!enemy.IsAlive())
             {
                 Console.WriteLine("\n✅ Enemy defeated: " + enemy.GetName());
@@ -84,8 +90,10 @@ namespace vecna
                 {
                     boss.VictorySequence();
                 }
+
+                int xpGain = CurrentDifficulty.CalculateExperience(50);
+                player.GainXP(xpGain);
             }
         }
     }
-
 }

@@ -17,11 +17,9 @@ namespace vecna
 
         public int Weaponattackbonus
         {
-            get {return weaponAttackBonus; }
-            set { weaponAttackBonus = value;}
-
+            get { return weaponAttackBonus; }
+            set { weaponAttackBonus = value; }
         }
-
 
         public string Name
         {
@@ -32,23 +30,13 @@ namespace vecna
         public int Health
         {
             get { return health; }
-            set
-            {
-                health = value;
-                if (health < 0) health = 0;
-                if (health > 100) health = 100;
-            }
+            set { health = Math.Clamp(value, 0, 100); }
         }
 
         public int Sanity
         {
             get { return sanity; }
-            set
-            {
-                sanity = value;
-                if (sanity < 0) sanity = 0;
-                if (sanity > 100) sanity = 100;
-            }
+            set { sanity = Math.Clamp(value, 0, 100); }
         }
 
         public int Baseattack
@@ -63,8 +51,10 @@ namespace vecna
             set
             {
                 xp = value;
-                if (xp >= 100)
+
+                while (xp >= 100)
                 {
+                    xp -= 100;
                     LevelUp();
                 }
             }
@@ -96,6 +86,7 @@ namespace vecna
             Console.WriteLine(name + " has joined the adventure!");
         }
 
+        // ================= ACTION MENU =================
         public virtual int ChooseAction()
         {
             Console.WriteLine("\n=== Choose your action ===");
@@ -115,6 +106,7 @@ namespace vecna
             return choice;
         }
 
+        // ================= WEAPON =================
         public void SetWeapon(Item weapon, int attackBonus)
         {
             activeWeapon = weapon;
@@ -123,6 +115,7 @@ namespace vecna
             Console.WriteLine(Name + " is now using " + weapon.Name);
         }
 
+        // ================= ITEM =================
         public virtual void UseItem()
         {
             inventory.ShowInventory();
@@ -139,71 +132,78 @@ namespace vecna
             inventory.UseItem(choice - 1, this);
         }
 
+        // ================= LEVEL UP =================
         public virtual void LevelUp()
         {
             level++;
-            xp -= 100;
 
             Console.WriteLine("\n=== LEVEL UP! Now Level " + level + " ===");
 
             Sanity += 10;
             Baseattack += 5;
+            Health += 10;
         }
 
+        // ================= ATTACK (FIXED WITH DIFFICULTY) =================
         public virtual void Attack(Enemy target)
         {
             int baseDamage = baseattack + weaponAttackBonus + (level * 2);
 
+            // 🔥 APPLY DIFFICULTY
+            int damage = GameController.CurrentDifficulty.CalculatePlayerDamage(baseDamage);
+
             if (sanity < 50)
             {
-                baseDamage -= 5;
+                damage -= 5;
                 Console.WriteLine("⚠️ Weak mind reduces damage!");
             }
 
-            int finalDamage = GameController.CurrentDifficulty.CalculatePlayerDamage(baseDamage);
+            if (damage < 0) damage = 0;
 
-            Console.WriteLine(name + " attacks " + target.Name + " for " + finalDamage + " damage!");
-            target.TakeDamage(finalDamage);
+            Console.WriteLine(name + " attacks " + target.Name + " for " + damage + " damage!");
+            target.TakeDamage(damage);
         }
 
+        // ================= DAMAGE =================
         public void TakeDamage((int health, int sanity) dmg)
         {
-            int finalHealthDamage = GameController.CurrentDifficulty.CalculatePlayerDamage(dmg.health);
-            int finalSanityDamage = GameController.CurrentDifficulty.CalculateSanityLoss(dmg.sanity);
+            Health -= dmg.health;
+            Sanity -= dmg.sanity;
 
-            Health -= finalHealthDamage;
-            Sanity -= finalSanityDamage;
+            if (dmg.health > 0)
+                Console.WriteLine(Name + " loses " + dmg.health + " HP!");
 
-            if (finalHealthDamage > 0)
-                Console.WriteLine(Name + " loses " + finalHealthDamage + " HP!");
-
-            if (finalSanityDamage > 0)
-                Console.WriteLine(Name + " loses " + finalSanityDamage + " Sanity!");
+            if (dmg.sanity > 0)
+                Console.WriteLine(Name + " loses " + dmg.sanity + " Sanity!");
         }
 
-        public virtual void SpecialAbility()
+        // ================= SPECIAL =================
+        public virtual void SpecialAbility(Enemy target)
         {
             Console.WriteLine(Name + " has no special ability yet!");
         }
 
+        // ================= XP =================
         public void GainXP(int xpGain)
         {
             XP += xpGain;
             Console.WriteLine(name + " gained " + xpGain + " XP!");
         }
 
+        // ================= ITEM =================
         public void AddItem(Item item)
         {
             inventory.AddItem(item);
         }
 
+        // ================= STATUS =================
         public void ShowStatus()
         {
             Console.WriteLine("\n=== Player Status ===");
             Console.WriteLine("Name: " + name);
             Console.WriteLine("Level: " + level);
-            Console.WriteLine("Sanity: " + sanity);
             Console.WriteLine("Health: " + health);
+            Console.WriteLine("Sanity: " + sanity);
             Console.WriteLine("XP: " + xp);
         }
 
@@ -213,6 +213,9 @@ namespace vecna
         }
     }
 
+    // =========================================================
+    // ================= ELEVEN ===============================
+    // =========================================================
     public class Eleven : Player
     {
         private int psychicPower;
@@ -223,12 +226,18 @@ namespace vecna
             Console.WriteLine("🔮 You are Eleven (Psychic)");
         }
 
-        public override void SpecialAbility()
+        public override void SpecialAbility(Enemy target)
         {
             if (psychicPower >= 25)
             {
+                int baseDamage = 60 + (psychicPower / 5);
+
+                int damage = GameController.CurrentDifficulty.CalculatePlayerDamage(baseDamage);
+
                 Console.WriteLine(Name + " uses Mind Blast!");
-                Console.WriteLine("💥 Deals 60 damage!");
+                Console.WriteLine("💥 Deals " + damage + " damage!");
+
+                target.TakeDamage(damage);
                 psychicPower -= 25;
             }
             else
@@ -239,15 +248,20 @@ namespace vecna
 
         public override void Attack(Enemy target)
         {
-            int damage = Baseattack + Weaponattackbonus + (Level * 2) + (psychicPower / 10);
+            int baseDamage = Baseattack + Weaponattackbonus + (Level * 2) + (psychicPower / 10);
 
-            Console.WriteLine(Name + " uses psychic attack on " + target.Name);
+            int damage = GameController.CurrentDifficulty.CalculatePlayerDamage(baseDamage);
+
+            Console.WriteLine(Name + " uses psychic attack!");
             Console.WriteLine("Deals " + damage + " damage!");
 
             target.TakeDamage(damage);
         }
     }
 
+    // =========================================================
+    // ================= WILL ================================
+    // =========================================================
     public class Will : Player
     {
         private int connection;
@@ -255,25 +269,38 @@ namespace vecna
         public Will(string name) : base(name)
         {
             connection = 40;
-            Console.WriteLine("🌌 You are Will (Connected to the Upside Realm)");
+            Console.WriteLine("🌌 You are Will (Connected to Upside Down)");
         }
 
-        public override void SpecialAbility()
+        public override void SpecialAbility(Enemy target)
         {
-            Console.WriteLine(Name + " senses danger...");
             connection += 10;
             Sanity += 5;
-            Console.WriteLine("🔮 Connection increased!");
+
+            int baseDamage = Baseattack + Weaponattackbonus + (Level * 2) + (connection / 5);
+
+            int damage = GameController.CurrentDifficulty.CalculatePlayerDamage(baseDamage);
+
+            Console.WriteLine("🌌 Will uses connection strike!");
+            Console.WriteLine("💥 Deals " + damage + " damage!");
+
+            target.TakeDamage(damage);
         }
 
         public override void Attack(Enemy target)
         {
-            int damage = Baseattack + Weaponattackbonus + (Level * 2) + (connection / 10);
-            Console.WriteLine(Name + " strikes with instinct for " + damage);
+            int baseDamage = Baseattack + Weaponattackbonus + (Level * 2) + (connection / 10);
+
+            int damage = GameController.CurrentDifficulty.CalculatePlayerDamage(baseDamage);
+
+            Console.WriteLine(Name + " attacks for " + damage);
             target.TakeDamage(damage);
         }
     }
 
+    // =========================================================
+    // ================= MIKE ================================
+    // =========================================================
     public class Mike : Player
     {
         private int leadership;
@@ -281,20 +308,30 @@ namespace vecna
         public Mike(string name) : base(name)
         {
             leadership = 30;
-            Console.WriteLine("🎯 You are Mike (The Leader)");
+            Console.WriteLine("🎯 You are Mike (Leader)");
         }
 
-        public override void SpecialAbility()
+        public override void SpecialAbility(Enemy target)
         {
-            Console.WriteLine(Name + " motivates himself!");
             leadership += 10;
             Sanity += 10;
-            Console.WriteLine("🔥 Leadership increased!");
+
+            int baseDamage = Baseattack + Weaponattackbonus + (Level * 2) + (leadership / 5);
+
+            int damage = GameController.CurrentDifficulty.CalculatePlayerDamage(baseDamage);
+
+            Console.WriteLine("🎯 Strategic Strike!");
+            Console.WriteLine("💥 Deals " + damage + " damage!");
+
+            target.TakeDamage(damage);
         }
 
         public override void Attack(Enemy target)
         {
-            int damage = Baseattack + Weaponattackbonus + (Level * 2) + (leadership / 10);
+            int baseDamage = Baseattack + Weaponattackbonus + (Level * 2) + (leadership / 10);
+
+            int damage = GameController.CurrentDifficulty.CalculatePlayerDamage(baseDamage);
+
             Console.WriteLine(Name + " attacks strategically for " + damage);
             target.TakeDamage(damage);
         }
