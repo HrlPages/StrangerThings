@@ -46,7 +46,35 @@ namespace vecna
 
         public override void Use(Player player)
         {
-            player.Baseattack += 10;
+            player.SetWeapon(this, 10);
+        }
+    }
+
+     public class MedKit : Item
+    {
+        public MedKit()
+        {
+            Name = "MedKit";
+        }
+
+        public override void Use(Player player)
+        {
+            player.Health = 100;
+            player.Sanity += 40;
+            Console.WriteLine("Health and Sanity Restored");
+        }
+    }
+
+     public class IronSword : Item
+    {
+        public IronSword()
+        {
+            Name = "Iron Sword";
+        }
+
+        public override void Use(Player player)
+        {
+            player.Baseattack += 15;
             Console.WriteLine("Attack increased!");
         }
     }

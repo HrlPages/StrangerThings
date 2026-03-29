@@ -26,7 +26,7 @@ namespace vecna
                 vecna.GrandfatherClockSequence();
             }
 
-            while (enemy.IsAlive() && player.Sanity > 0)
+            while (enemy.IsAlive() && player.Sanity > 0 && player.Health > 0)
             {
                 int choice = player.ChooseAction();
 
@@ -37,35 +37,42 @@ namespace vecna
                     case 1:
                         player.Attack(enemy);
                         break;
+
                     case 2:
                         player.SpecialAbility();
                         break;
+
                     case 3:
                         player.UseItem();
                         break;
+
                     case 4:
                         player.ShowStatus();
                         continue;
+
                     case 5:
                         player.ShowInventory();
                         continue;
+
                     default:
                         Console.WriteLine("Invalid choice!");
                         continue;
                 }
 
-
                 if (!enemy.IsAlive()) break;
 
                 Console.WriteLine("\n👿 Enemy's turn!");
 
-                int baseDamage = (rand.Next(100) < 30)
-                ? enemy.SpecialAttack()
-                : enemy.Attack();
+                (int health, int sanity) baseDamage =
+                    (rand.Next(100) < 30)
+                        ? enemy.SpecialAttack()
+                        : enemy.Attack();
 
-                int finalDamage = GameController.CurrentDifficulty.CalculateEnemyDamage(baseDamage);
+                // NEW SYSTEM: split damage (health + sanity)
+                int finalHealth = GameController.CurrentDifficulty.CalculateEnemyDamage(baseDamage.health);
+                int finalSanity = GameController.CurrentDifficulty.CalculateSanityLoss(baseDamage.sanity);
 
-                player.TakeSanityDamage(finalDamage);
+                player.TakeDamage((finalHealth, finalSanity));
 
             }
 

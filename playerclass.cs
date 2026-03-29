@@ -12,6 +12,16 @@ namespace vecna
         private int baseattack;
         private Inventory inventory;
 
+        private Item activeWeapon;
+        private int weaponAttackBonus;
+
+        public int Weaponattackbonus
+        {
+            get {return weaponAttackBonus; }
+            set { weaponAttackBonus = value;}
+
+        }
+
 
         public string Name
         {
@@ -77,7 +87,7 @@ namespace vecna
             name = playerName;
             sanity = 100;
             health = 100;
-            baseattack = 20;
+            baseattack = 10;
             xp = 0;
             level = 1;
 
@@ -103,6 +113,14 @@ namespace vecna
             }
 
             return choice;
+        }
+
+        public void SetWeapon(Item weapon, int attackBonus)
+        {
+            activeWeapon = weapon;
+            weaponAttackBonus = attackBonus;
+
+            Console.WriteLine(Name + " is now using " + weapon.Name);
         }
 
         public virtual void UseItem()
@@ -134,7 +152,7 @@ namespace vecna
 
         public virtual void Attack(Enemy target)
         {
-            int baseDamage = baseattack + (level * 2);
+            int baseDamage = baseattack + weaponAttackBonus + (level * 2);
 
             if (sanity < 50)
             {
@@ -148,18 +166,19 @@ namespace vecna
             target.TakeDamage(finalDamage);
         }
 
-        public void TakeSanityDamage(int sanityLoss)
+        public void TakeDamage((int health, int sanity) dmg)
         {
-            int finalLoss = GameController.CurrentDifficulty.CalculateSanityLoss(sanityLoss);
+            int finalHealthDamage = GameController.CurrentDifficulty.CalculatePlayerDamage(dmg.health);
+            int finalSanityDamage = GameController.CurrentDifficulty.CalculateSanityLoss(dmg.sanity);
 
-            Sanity -= finalLoss;
+            Health -= finalHealthDamage;
+            Sanity -= finalSanityDamage;
 
-            Console.WriteLine(name + " loses " + finalLoss + " sanity!");
+            if (finalHealthDamage > 0)
+                Console.WriteLine(Name + " loses " + finalHealthDamage + " HP!");
 
-            if (sanity <= 0)
-            {
-                Console.WriteLine("Game Over!");
-            }
+            if (finalSanityDamage > 0)
+                Console.WriteLine(Name + " loses " + finalSanityDamage + " Sanity!");
         }
 
         public virtual void SpecialAbility()
@@ -184,6 +203,7 @@ namespace vecna
             Console.WriteLine("Name: " + name);
             Console.WriteLine("Level: " + level);
             Console.WriteLine("Sanity: " + sanity);
+            Console.WriteLine("Health: " + health);
             Console.WriteLine("XP: " + xp);
         }
 
@@ -219,7 +239,7 @@ namespace vecna
 
         public override void Attack(Enemy target)
         {
-            int damage = Baseattack + (Level * 2) + (psychicPower / 10);
+            int damage = Baseattack + Weaponattackbonus + (Level * 2) + (psychicPower / 10);
 
             Console.WriteLine(Name + " uses psychic attack on " + target.Name);
             Console.WriteLine("Deals " + damage + " damage!");
@@ -248,7 +268,7 @@ namespace vecna
 
         public override void Attack(Enemy target)
         {
-            int damage = Baseattack + (Level * 2) + (connection / 10);
+            int damage = Baseattack + Weaponattackbonus + (Level * 2) + (connection / 10);
             Console.WriteLine(Name + " strikes with instinct for " + damage);
             target.TakeDamage(damage);
         }
@@ -274,7 +294,7 @@ namespace vecna
 
         public override void Attack(Enemy target)
         {
-            int damage = Baseattack + (Level * 2) + (leadership / 10);
+            int damage = Baseattack + Weaponattackbonus + (Level * 2) + (leadership / 10);
             Console.WriteLine(Name + " attacks strategically for " + damage);
             target.TakeDamage(damage);
         }

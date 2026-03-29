@@ -38,10 +38,10 @@ namespace vecna
             Console.WriteLine("=======================");
         }
         
-        public virtual int Attack()
+        public virtual (int health, int sanity) Attack()
         {
             Console.WriteLine(name + " attacks you!");
-            return attackPower;
+            return (attackPower, 0);
         }
         
         public virtual int SpecialAttack()
@@ -98,10 +98,10 @@ namespace vecna
             Console.WriteLine("Physical Resistance: " + physicalResistance + "%");
         }
         
-        public override int Attack()
+        public override (int health, int sanity) Attack()
         {
             Console.WriteLine(name + " charges at you with brute force!");
-            return attackPower;
+            return (attackPower, 0);
         }
         
         public override int SpecialAttack()
@@ -135,12 +135,11 @@ namespace vecna
             Console.WriteLine("Sanity Damage: " + sanityDamage);
         }
         
-        public override int Attack()
+       public override (int health, int sanity) Attack()
         {
             Console.WriteLine(name + " whispers dark thoughts into your mind!");
-            return attackPower;
+            return (0, attackPower);
         }
-        
         public override int SpecialAttack()
         {
             Console.WriteLine(name + " uses 'Mind Break'!");
@@ -149,13 +148,6 @@ namespace vecna
             return attackPower + sanityDamage;
         }
         
-        public void SanityDrain(ref int playerSP)
-        {
-            Console.WriteLine(name + " drains your sanity!");
-            playerSP -= sanityDamage;
-            if (playerSP < 0) playerSP = 0;
-            Console.WriteLine("SP remaining: " + playerSP);
-        }
     }
 
     class Demogorgon : PhysicalEnemy
@@ -168,15 +160,16 @@ namespace vecna
             isEnraged = false;
         }
         
-        public override int Attack()
+        public override (int health, int sanity) Attack()
         {
             Console.WriteLine("The Demogorgon's flower-like face opens wide!");
             if (isEnraged)
             {
                 Console.WriteLine("Enraged by your attacks, it strikes with furious power!");
-                return attackPower + 8;
+                attackPower += 8;
+                return (attackPower, 0);
             }
-            return attackPower;
+            return (attackPower, 0);
         }
         
         public override int SpecialAttack()
@@ -209,10 +202,10 @@ namespace vecna
             shadowTendrils = 3;
         }
         
-        public override int Attack()
+        public override (int health, int sanity) Attack()
         {
-            Console.WriteLine("The Mind Flayer extends its massive shadow over you!");
-            return attackPower;
+            Console.WriteLine("The Mind Flayer extends its shadow over you!");
+            return (10, 10);
         }
         
         public override int SpecialAttack()
@@ -245,7 +238,6 @@ namespace vecna
         }
     }
 
-    // Shadow Guard Subclass
     class ShadowGuard : PsychologicalEnemy
     {
         private string fearType;
@@ -262,10 +254,10 @@ namespace vecna
             Console.WriteLine("Manifests as: " + fearType);
         }
         
-        public override int Attack()
+        public override (int health, int sanity) Attack()
         {
-            Console.WriteLine("The Shadow Guard takes the form of your deepest fear: " + fearType + "!");
-            return attackPower;
+            Console.WriteLine("The Shadow Guard manifests fear: " + fearType);
+            return (0, attackPower);
         }
         
         public override int SpecialAttack()
@@ -295,10 +287,10 @@ namespace vecna
             hasShatteredClock = false;
         }
         
-        public override int Attack()
+        public override (int health, int sanity) Attack()
         {
-            Console.WriteLine("Vecna raises his hand, vines writhing around him!");
-            return attackPower;
+            Console.WriteLine("Vecna raises his hand... reality bends!");
+            return (5, 15);
         }
         
         public override int SpecialAttack()

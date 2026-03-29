@@ -71,10 +71,25 @@ namespace vecna
             return enemies.Count > 0;
         }
 
-        public void CompleteLevel()
+        public void CompleteLevel(Player player)
         {
             isCompleted = true;
+
             Console.WriteLine("\n✔ You have completed " + levelName + "!");
+
+            GiveLevelReward(player);
+        }
+
+        private void GiveLevelReward(Player player)
+        {
+            Console.WriteLine("\n🎁 Level Completion Reward!");
+
+            if (levelNumber == 1)
+            {
+                Console.WriteLine("You received: Med Kit + Iron Sword");
+                player.AddItem(new MedKit());
+                player.AddItem(new IronSword());
+            }
         }
 
         public void RunLevel(Player player)
@@ -130,7 +145,7 @@ namespace vecna
                 if (player.Sanity <= 0) return;
             }
 
-            CompleteLevel();
+            CompleteLevel(player);
         }
 
         private void BattleAllEnemies(Player player)
