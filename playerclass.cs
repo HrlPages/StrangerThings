@@ -107,13 +107,18 @@ namespace vecna
 
         public virtual void UseItem()
         {
-            if (inventory == null)
+            inventory.ShowInventory();
+
+            Console.WriteLine("Choose item number:");
+            Console.Write("> ");
+
+            if (!int.TryParse(Console.ReadLine(), out int choice))
             {
-                Console.WriteLine("No inventory available!");
+                Console.WriteLine("Invalid input!");
                 return;
             }
 
-            inventory.UseItem(this);
+            inventory.UseItem(choice - 1, this);
         }
 
         public virtual void LevelUp()

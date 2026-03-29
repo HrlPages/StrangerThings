@@ -18,28 +18,42 @@ namespace vecna
             Console.WriteLine(item.Name + " added to inventory.");
         }
 
-        public void UseItem(string itemName, Player player)
+        public void UseItem(int index, Player player)
         {
-            Item item = items.Find(i => i.Name == itemName);
+            if (items.Count == 0)
+            {
+                Console.WriteLine("Inventory is empty!");
+                return;
+            }
 
-            if (item != null)
+            if (index < 0 || index >= items.Count)
             {
-                item.Use(player);
-                items.Remove(item);
+                Console.WriteLine("Invalid item choice!");
+                return;
             }
-            else
-            {
-                Console.WriteLine("Item not found!");
-            }
+
+            Item selectedItem = items[index];
+
+            Console.WriteLine($"\nUsing {selectedItem.Name}...");
+            selectedItem.Use(player);
+
+            items.RemoveAt(index);
+
+            Console.WriteLine($"{selectedItem.Name} used successfully!");
         }
-
         public void ShowInventory()
         {
             Console.WriteLine("\n=== Inventory ===");
 
-            foreach (var item in items)
+            if (items.Count == 0)
             {
-                Console.WriteLine("- " + item.Name);
+                Console.WriteLine("Empty");
+                return;
+            }
+
+            for (int i = 0; i < items.Count; i++)
+            {
+                Console.WriteLine($"{i + 1}. {items[i].Name}");
             }
         }
     }

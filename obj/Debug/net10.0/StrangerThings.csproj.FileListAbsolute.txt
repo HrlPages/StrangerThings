@@ -3,3 +3,13 @@ C:\Users\Hairel Haqimy\Downloads\Project\OOPVECNA\StrangerThings\obj\Debug\net10
 C:\Users\Hairel Haqimy\Downloads\Project\OOPVECNA\StrangerThings\obj\Debug\net10.0\StrangerThings.AssemblyInfo.cs
 C:\Users\Hairel Haqimy\Downloads\Project\OOPVECNA\StrangerThings\obj\Debug\net10.0\StrangerThings.csproj.CoreCompileInputs.cache
 C:\Users\Hairel Haqimy\Downloads\Project\OOPVECNA\StrangerThings\obj\Debug\net10.0\StrangerThings.sourcelink.json
+C:\Users\Hairel Haqimy\Downloads\Project\OOPVECNA\StrangerThings\bin\Debug\net10.0\StrangerThings.exe
+C:\Users\Hairel Haqimy\Downloads\Project\OOPVECNA\StrangerThings\bin\Debug\net10.0\StrangerThings.deps.json
+C:\Users\Hairel Haqimy\Downloads\Project\OOPVECNA\StrangerThings\bin\Debug\net10.0\StrangerThings.runtimeconfig.json
+C:\Users\Hairel Haqimy\Downloads\Project\OOPVECNA\StrangerThings\bin\Debug\net10.0\StrangerThings.dll
+C:\Users\Hairel Haqimy\Downloads\Project\OOPVECNA\StrangerThings\bin\Debug\net10.0\StrangerThings.pdb
+C:\Users\Hairel Haqimy\Downloads\Project\OOPVECNA\StrangerThings\obj\Debug\net10.0\StrangerThings.dll
+C:\Users\Hairel Haqimy\Downloads\Project\OOPVECNA\StrangerThings\obj\Debug\net10.0\refint\StrangerThings.dll
+C:\Users\Hairel Haqimy\Downloads\Project\OOPVECNA\StrangerThings\obj\Debug\net10.0\StrangerThings.pdb
+C:\Users\Hairel Haqimy\Downloads\Project\OOPVECNA\StrangerThings\obj\Debug\net10.0\StrangerThings.genruntimeconfig.cache
+C:\Users\Hairel Haqimy\Downloads\Project\OOPVECNA\StrangerThings\obj\Debug\net10.0\ref\StrangerThings.dll
