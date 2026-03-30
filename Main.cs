@@ -6,7 +6,7 @@ namespace vecna
     {
         static Random rand = new Random();
 
-        public static Difficulty CurrentDifficulty = null!;
+        public static Difficulty CurrentDifficulty = new Difficulty("Normal");
 
         static void Main(string[] args)
         {
@@ -18,6 +18,8 @@ namespace vecna
         // ================= BATTLE SYSTEM =================
         public static void Battle(Player player, Enemy enemy)
         {
+            Console.WriteLine("DEBUG DIFFICULTY IN BATTLE: " +
+                GameController.CurrentDifficulty.GetDifficultyLevel());
             Console.WriteLine("\n⚔️ Battle Start!");
 
             if (enemy is Vecna vecna)

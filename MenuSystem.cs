@@ -4,7 +4,6 @@ namespace vecna
 {
     public class MenuSystem
     {
-        static Difficulty currentDifficulty = new Difficulty("Normal");
         static Level currentLevel = null!;   
 
         public void StartGame()
@@ -16,7 +15,7 @@ namespace vecna
 
             Player player = ChooseCharacter();
 
-            Console.WriteLine($"\nDifficulty: {currentDifficulty.GetDifficultyLevel()}");
+            Console.WriteLine($"\nDifficulty: {GameController.CurrentDifficulty.GetDifficultyLevel()}");
 
             Console.WriteLine("\n🌌 Your journey begins...\n");
 
