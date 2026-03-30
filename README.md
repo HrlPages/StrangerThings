@@ -6,13 +6,13 @@ ECHOES OF THE UPSIDE REALM
 
 GROUP MEMBERS
 
-1. WAN DAMIA RAIHANAH BINTI WAN ROSMADI 
-2. QASRINA ANEESA BINTI ABDUL SUKUR 
-3. ⁠MEGAT MUHAMAD SYAFIQ BIN MEGAT MUHAIMIN HASRIN 
-4. HAZEEM DANIEL BIN OZAIDI 
-5. ⁠MUHAMMAD HAIREL HAQIMY BIN ABDULLAH 
-6. MUHAMMAD FARIS BIN ALFIAN 
-7. EDNA MARYAM BINTI HASANUDDIN 
+1. WAN DAMIA RAIHANAH BINTI WAN ROSMADI - 24005366
+2. QASRINA ANEESA BINTI ABDUL SUKUR - 24005630
+3. ⁠MEGAT MUHAMAD SYAFIQ BIN MEGAT MUHAIMIN HASRIN - 24005557
+4. HAZEEM DANIEL BIN OZAIDI - 24001124
+5. ⁠MUHAMMAD HAIREL HAQIMY BIN ABDULLAH - 24005397
+6. MUHAMMAD FARIS BIN ALFIAN - 24005661
+7. EDNA MARYAM BINTI HASANUDDIN - 24006208
 
 PROJECT DESCRIPTION
 Echoes Of The Upside Realm is a console-based role-playing game developed using C#. The game allows players to choose a character, select a difficulty level, and progress through multiple levels while battling enemies. The player must manage both health and sanity to survive and complete the game. The system is designed using object-oriented programming principles to ensure modularity and scalability.
