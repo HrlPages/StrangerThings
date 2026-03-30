@@ -65,7 +65,7 @@ namespace vecna
         public string GetEnemyType() => enemyType;
     }
 
-    // ===================== PHYSICAL ENEMY =====================
+    // ================= PHYSICAL ENEMY =================
     class PhysicalEnemy : Enemy
     {
         private int physicalResistance;
@@ -84,7 +84,7 @@ namespace vecna
 
         public override (int health, int sanity) Attack()
         {
-            Console.WriteLine(name + " charges!");
+            Console.WriteLine(name + " charges with brute force!"); // 🔥 ADDED DETAIL
             return (attackPower, 0);
         }
 
@@ -101,7 +101,7 @@ namespace vecna
         }
     }
 
-    // ===================== PSYCHOLOGICAL ENEMY =====================
+    // ================= PSYCHOLOGICAL ENEMY =================
     class PsychologicalEnemy : Enemy
     {
         private int sanityDamage;
@@ -120,7 +120,7 @@ namespace vecna
 
         public override (int health, int sanity) Attack()
         {
-            Console.WriteLine(name + " attacks your mind!");
+            Console.WriteLine(name + " whispers dark thoughts into your mind!"); // 🔥 ADDED
             return (0, attackPower);
         }
 
@@ -129,9 +129,17 @@ namespace vecna
             Console.WriteLine(name + " uses Mind Break!");
             return (0, attackPower + sanityDamage);
         }
+
+        // 🔥 ADDED METHOD
+        public void SanityDrain(ref int playerSP)
+        {
+            Console.WriteLine(name + " drains your sanity!");
+            playerSP -= sanityDamage;
+            if (playerSP < 0) playerSP = 0;
+        }
     }
 
-    // ===================== DEMOGORGON =====================
+    // ================= DEMOGORGON =================
     class Demogorgon : PhysicalEnemy
     {
         private bool isEnraged;
@@ -175,7 +183,7 @@ namespace vecna
         }
     }
 
-    // ===================== MINDFLAYER =====================
+    // ================= MINDFLAYER =================
     class MindFlayer : PsychologicalEnemy
     {
         private int shadowTendrils = 3;
@@ -203,10 +211,11 @@ namespace vecna
             return (attackPower - 5, 0);
         }
 
+        // 🔥 ADDED DETAIL
         public void SummonShadows(ref int enemyCount)
         {
+            Console.WriteLine("The Mind Flayer summons shadows!");
             enemyCount += 2;
-            Console.WriteLine("Shadows spawned!");
         }
 
         public override void DisplayInfo()
@@ -216,7 +225,7 @@ namespace vecna
         }
     }
 
-    // ===================== SHADOW GUARD =====================
+    // ================= SHADOW GUARD =================
     class ShadowGuard : PsychologicalEnemy
     {
         private string fearType;
@@ -233,24 +242,15 @@ namespace vecna
             Console.WriteLine("Fear: " + fearType);
         }
 
-        public override (int health, int sanity) Attack()
-        {
-            return (0, attackPower);
-        }
-
-        public override (int health, int sanity) SpecialAttack()
-        {
-            return (0, attackPower + 5);
-        }
-
-        public void SetFearFromInventory()
+        // 🔥 IMPROVED VERSION (from script 2)
+        public void SetFearFromInventory(Inventory inventory)
         {
             Random rand = new Random();
             string[] fears =
             {
-                "Losing friends",
-                "Darkness",
-                "Being trapped",
+                "Losing your friends",
+                "Being trapped forever",
+                "Darkness consuming you",
                 "Your reflection"
             };
 
@@ -258,7 +258,7 @@ namespace vecna
         }
     }
 
-    // ===================== VECNA =====================
+    // ================= VECNA =================
     class Vecna : PsychologicalEnemy
     {
         private int curseStacks;
@@ -288,6 +288,27 @@ namespace vecna
                 Console.WriteLine("Clock is ticking...");
                 attackPower += 10;
                 hasShatteredClock = true;
+            }
+        }
+
+        // 🔥 ADDED (from script 2)
+        public void PsychologicalAttack(ref int playerSP, ref int playerHP)
+        {
+            Console.WriteLine("\nVecna invades your mind!");
+            Console.WriteLine("[1] Resist   [2] Attack Vecna");
+
+            string choice = Console.ReadLine();
+
+            if (choice == "1")
+            {
+                playerSP -= 15;
+                Console.WriteLine("You resist but lose sanity!");
+            }
+            else
+            {
+                playerHP -= 10;
+                TakeDamage(20);
+                Console.WriteLine("You strike Vecna but take damage!");
             }
         }
 

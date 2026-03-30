@@ -113,6 +113,7 @@ namespace vecna
             weaponAttackBonus = attackBonus;
 
             Console.WriteLine(Name + " is now using " + weapon.Name);
+            Console.WriteLine("Attack increased!");
         }
 
         // ================= ITEM =================
@@ -270,6 +271,9 @@ namespace vecna
         {
             connection = 40;
             Console.WriteLine("🌌 You are Will (Connected to Upside Down)");
+
+                AddItem(new Bat());   // survival
+                AddItem(new SanityPotion());
         }
 
         public override void SpecialAbility(Enemy target)

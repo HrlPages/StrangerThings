@@ -50,6 +50,32 @@ namespace vecna
         }
     }
 
+    public class Bat : Item
+    {
+        public Bat()
+        {
+            Name = "Bat";
+        }
+
+        public override void Use(Player player)
+        {
+            player.SetWeapon(this, 12);
+        }
+    }
+
+    public class Gun : Item
+    {
+        public Gun()
+        {
+            Name = "Gun";
+        }
+
+        public override void Use(Player player)
+        {
+            player.SetWeapon(this, 20);
+        }
+    }
+
      public class MedKit : Item
     {
         public MedKit()
@@ -74,7 +100,7 @@ namespace vecna
 
         public override void Use(Player player)
         {
-            player.Baseattack += 15;
+            player.SetWeapon(this, 16);
             Console.WriteLine("Attack increased!");
         }
     }
