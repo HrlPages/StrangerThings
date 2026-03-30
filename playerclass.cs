@@ -145,12 +145,11 @@ namespace vecna
             Health += 10;
         }
 
-        // ================= ATTACK (FIXED WITH DIFFICULTY) =================
+        // ================= ATTACK ==========================
         public virtual void Attack(Enemy target)
         {
             int baseDamage = baseattack + weaponAttackBonus + (level * 2);
 
-            // 🔥 APPLY DIFFICULTY
             int damage = GameController.CurrentDifficulty.CalculatePlayerDamage(baseDamage);
 
             if (sanity < 50)
@@ -207,6 +206,8 @@ namespace vecna
             Console.WriteLine("Sanity: " + sanity);
             Console.WriteLine("XP: " + xp);
         }
+
+        //=============Inventory=====================
 
         public void ShowInventory()
         {

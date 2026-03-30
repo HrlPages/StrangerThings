@@ -4,7 +4,6 @@ namespace vecna
 {
     public class Difficulty
     {
-        // Attributes
         private string difficultyLevel;
         private float enemyHealthMultiplier;
         private float enemyDamageMultiplier;
@@ -12,7 +11,6 @@ namespace vecna
         private float sanityLossMultiplier;
         private float playerDamageMultiplier;
         
-        // Constructor
         public Difficulty()
         {
             difficultyLevel = "Normal";
@@ -25,7 +23,6 @@ namespace vecna
             SetDifficultyValues();
         }
         
-        // Set values based on difficulty
         private void SetDifficultyValues()
         {
             switch (difficultyLevel.ToLower())
@@ -73,7 +70,6 @@ namespace vecna
             }
         }
         
-        // Get methods
         public string GetDifficultyLevel()
         {
             return difficultyLevel;
@@ -104,7 +100,6 @@ namespace vecna
             return playerDamageMultiplier;
         }
         
-        // Calculate modified values
         public int CalculateEnemyHealth(int baseHealth)
         {
             return (int)(baseHealth * enemyHealthMultiplier);
@@ -130,7 +125,6 @@ namespace vecna
             return (int)(baseDamage * playerDamageMultiplier);
         }
         
-        // Change difficulty mid-game
         public void SetDifficulty(string newDifficulty)
         {
             difficultyLevel = newDifficulty;
@@ -139,7 +133,6 @@ namespace vecna
             ShowDifficultyInfo();
         }
         
-        // Display difficulty info
         public void ShowDifficultyInfo()
         {
             Console.WriteLine("\n╔════════════════════════════════════╗");
@@ -153,7 +146,6 @@ namespace vecna
             Console.WriteLine("╚════════════════════════════════════╝");
         }
         
-        // Get warning message for difficulty
         public string GetDifficultyWarning()
         {
             if (difficultyLevel.ToLower() == "hard")

@@ -84,7 +84,7 @@ namespace vecna
 
         public override (int health, int sanity) Attack()
         {
-            Console.WriteLine(name + " charges with brute force!"); // 🔥 ADDED DETAIL
+            Console.WriteLine(name + " charges with brute force!");
             return (attackPower, 0);
         }
 
@@ -130,7 +130,6 @@ namespace vecna
             return (0, attackPower + sanityDamage);
         }
 
-        // 🔥 ADDED METHOD
         public void SanityDrain(ref int playerSP)
         {
             Console.WriteLine(name + " drains your sanity!");
@@ -211,7 +210,6 @@ namespace vecna
             return (attackPower - 5, 0);
         }
 
-        // 🔥 ADDED DETAIL
         public void SummonShadows(ref int enemyCount)
         {
             Console.WriteLine("The Mind Flayer summons shadows!");
@@ -242,7 +240,6 @@ namespace vecna
             Console.WriteLine("Fear: " + fearType);
         }
 
-        // 🔥 IMPROVED VERSION (from script 2)
         public void SetFearFromInventory(Inventory inventory)
         {
             Random rand = new Random();
@@ -291,7 +288,6 @@ namespace vecna
             }
         }
 
-        // 🔥 ADDED (from script 2)
         public void PsychologicalAttack(ref int playerSP, ref int playerHP)
         {
             Console.WriteLine("\nVecna invades your mind!");

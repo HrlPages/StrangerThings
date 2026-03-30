@@ -155,6 +155,9 @@ namespace vecna
             Console.WriteLine("\nDifficulty set to: " +
                 GameController.CurrentDifficulty.GetDifficultyLevel());
 
+            GameController.CurrentDifficulty.ShowDifficultyInfo();
+            Console.WriteLine(GameController.CurrentDifficulty.GetDifficultyWarning());
+
             Console.WriteLine("\nPress any key to start...");
             Console.ReadKey();
 
