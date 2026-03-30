@@ -297,7 +297,7 @@ namespace vecna
             Console.WriteLine("\nVecna invades your mind!");
             Console.WriteLine("[1] Resist   [2] Attack Vecna");
 
-            string choice = Console.ReadLine();
+            string choice = Console.ReadLine() ?? "";
 
             if (choice == "1")
             {

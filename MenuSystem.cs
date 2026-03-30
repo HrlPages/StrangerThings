@@ -4,8 +4,8 @@ namespace vecna
 {
     public class MenuSystem
     {
-        static Difficulty currentDifficulty;
-        static Level currentLevel;   
+        static Difficulty currentDifficulty = new Difficulty("Normal");
+        static Level currentLevel = null!;   
 
         public void StartGame()
         {
@@ -59,7 +59,7 @@ namespace vecna
                 Console.WriteLine("╚════════════════════════════════════════╝");
                 Console.Write("\n> ");
 
-                string choice = Console.ReadLine();
+                string choice = Console.ReadLine()?? "";
 
                 if (choice == "1")
                 {
@@ -127,27 +127,37 @@ namespace vecna
             Console.WriteLine("║                                        ║");
             Console.WriteLine("╚════════════════════════════════════════╝");
             Console.Write("\n> ");
-            
-            string difficultyChoice = Console.ReadLine();
 
-            if (difficultyChoice == "1")
+            string choice = Console.ReadLine()?? "";
+
+            switch (choice)
             {
-                currentDifficulty = new Difficulty("Easy");
-            }
-            else if (difficultyChoice == "2")
-            {
-                currentDifficulty = new Difficulty("Normal");
-            }
-            else if (difficultyChoice == "3")
-            {
-                currentDifficulty = new Difficulty("Hard");
-            }
-            else if (difficultyChoice == "4")
-            {
-                currentDifficulty = new Difficulty("Nightmare");
+                case "1":
+                    GameController.CurrentDifficulty = new Difficulty("Easy");
+                    break;
+
+                case "2":
+                    GameController.CurrentDifficulty = new Difficulty("Normal");
+                    break;
+
+                case "3":
+                    GameController.CurrentDifficulty = new Difficulty("Hard");
+                    break;
+
+                case "4":
+                    GameController.CurrentDifficulty = new Difficulty("Nightmare");
+                    break;
+
+                default:
+                    GameController.CurrentDifficulty = new Difficulty("Normal");
+                    break;
             }
 
-            GameController.CurrentDifficulty = currentDifficulty;
+            Console.WriteLine("\nDifficulty set to: " +
+                GameController.CurrentDifficulty.GetDifficultyLevel());
+
+            Console.WriteLine("\nPress any key to start...");
+            Console.ReadKey();
 
             StartGame();
         }
@@ -171,7 +181,7 @@ namespace vecna
                 Console.WriteLine("╚════════════════════════════════════════╝");
                 Console.Write("\n> ");
 
-                string choice = Console.ReadLine();
+                string choice = Console.ReadLine()?? "";
 
                 switch (choice)
                 {

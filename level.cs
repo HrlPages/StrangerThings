@@ -6,10 +6,10 @@ namespace vecna
     public class Level
     {
         private int levelNumber;
-        private string levelName;
+        private string levelName = "";
         private List<Enemy> enemies;
         private bool isCompleted;
-        private string levelDescription;
+        private string levelDescription = "";
 
         public Level(int levelNum)
         {
@@ -57,7 +57,7 @@ namespace vecna
             Console.ReadLine();
         }
 
-        public Enemy SpawnEnemy()
+        public Enemy? SpawnEnemy()
         {
             if (enemies.Count == 0) return null;
 
@@ -104,7 +104,7 @@ namespace vecna
                 Console.WriteLine("\n[1] Search abandoned van");
                 Console.WriteLine("[2] Follow black slime");
 
-                string choice = Console.ReadLine();
+                string choice = Console.ReadLine()?? "";
 
                 Console.WriteLine("");
 
@@ -133,8 +133,7 @@ namespace vecna
                 Console.WriteLine("\n[1] Enter Creel House");
                 Console.WriteLine("[2] Stay in shadows");
 
-                string choice = Console.ReadLine();
-
+                string choice = Console.ReadLine() ?? "";
                 if (choice == "1")
                 {
                     Console.WriteLine("Memories attack your mind... -15 Sanity");
@@ -152,7 +151,7 @@ namespace vecna
         {
             while (HasEnemiesRemaining() && player.Sanity > 0)
             {
-                Enemy enemy = SpawnEnemy();
+                Enemy? enemy = SpawnEnemy();
 
                 if (enemy == null) return;
 

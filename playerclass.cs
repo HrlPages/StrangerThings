@@ -12,7 +12,7 @@ namespace vecna
         private int baseattack;
         private Inventory inventory;
 
-        private Item activeWeapon;
+        private Item? activeWeapon;
         private int weaponAttackBonus;
 
         public int Weaponattackbonus

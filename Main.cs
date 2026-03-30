@@ -6,7 +6,7 @@ namespace vecna
     {
         static Random rand = new Random();
 
-        public static Difficulty CurrentDifficulty;
+        public static Difficulty CurrentDifficulty = null!;
 
         static void Main(string[] args)
         {

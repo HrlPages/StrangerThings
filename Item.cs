@@ -4,7 +4,7 @@ namespace vecna
 {
     public abstract class Item
     {
-        public string Name { get; set; }
+        public string Name { get; set; } = "";
 
         public abstract void Use(Player player);
     }
@@ -101,7 +101,6 @@ namespace vecna
         public override void Use(Player player)
         {
             player.SetWeapon(this, 16);
-            Console.WriteLine("Attack increased!");
         }
     }
 }
