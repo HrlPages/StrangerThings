@@ -71,7 +71,7 @@ namespace vecna
                 }
                 else if (choice == "3")
                 {
-                    Console.WriteLine("\nSee you again!");
+                    Console.WriteLine("\nSee you again! Thank you for playing.");
                     break;
                 }
                 else
