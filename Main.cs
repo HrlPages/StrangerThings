@@ -8,7 +8,7 @@ namespace vecna
 
         public static Difficulty CurrentDifficulty = new Difficulty("Normal");
 
-        static void Main(string[] args)
+        static void Main()
         {
             MenuSystem menu = new MenuSystem();
 
