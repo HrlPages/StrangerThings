@@ -86,7 +86,7 @@ namespace vecna
         public override void Use(Player player)
         {
             player.Health = 100;
-            player.Sanity += 40;
+            player.Sanity += 75;
             Console.WriteLine("Health and Sanity Restored");
         }
     }
